@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectando con Shortos…</title><link rel="stylesheet" href="style.css"></head>
+<body><main><h1>Conectando…</h1><p id="m">Volviendo a Shortos en esta computadora.</p></main>
+<script>
+// TikTok no acepta localhost como dirección de regreso: esta página recibe la respuesta y la pasa a Shortos, que corre en la misma computadora.
+var q = location.search;
+if (/[?&](code|error)=/.test(q)) location.replace('http://localhost:4717/oauth/tiktok/callback' + q);
+else document.getElementById('m').textContent = 'Esta página solo sirve para volver a Shortos después de autorizar TikTok.';
+</script></body></html>
